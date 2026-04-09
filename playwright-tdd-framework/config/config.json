@@ -1,0 +1,25 @@
+{
+    "App": {
+        "baseUrl": "https://www.saucedemo.com/",
+        "baseUrl2": "https://dribbble.com/session/new",
+        "baseUrl3": "https://accounts.creatio.com/login",
+        "username": "nitinbopchejobs@gmail.com",
+        "password": "Bharat123@123"
+    },
+    "DB": {
+        "host": "localhost",
+        "port": 3306,
+        "username": "root",
+        "password": "password",
+        "database": "test_db"
+    },
+    "API": {
+        "endpoint": "localhost",
+        "port": 8080
+    },
+    "ollama": {
+        "model": "ollama/model:latest",
+        "temperature": 0.7,
+        "maxTokens": 1000
+    }
+}

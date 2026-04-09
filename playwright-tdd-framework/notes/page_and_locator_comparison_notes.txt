@@ -1,0 +1,58 @@
+Notes: Playwright Page and Locator compared with Selenium
+
+Playwright Page
+- The Page object represents a browser page or tab.
+- It provides navigation, evaluation, screenshot, dialog handling, and context for interactions.
+- Use Page to load URLs, manage cookies, handle popups, and create locators.
+- Example: const page = await browser.newPage(); await page.goto('https://example.com');
+
+Playwright Locator
+- A Locator is a reusable query object that targets element(s) on the page.
+- It does not immediately resolve the DOM element.
+- It has built-in waiting, retry logic, and supports actions like click(), fill(), and hover().
+- Locator can match zero, one, or many elements.
+- Example: const button = page.locator('button.submit'); await button.click();
+
+Locator methods
+- locator.click()
+- locator.fill('text')
+- locator.count()
+- locator.nth(index)
+- locator.first()
+- locator.elementHandles() // returns actual element handles
+
+Playwright Page vs Selenium WebDriver
+- Playwright Page is closest to Selenium WebDriver/Browser state.
+- Both represent a browser session or page context.
+- In Playwright, Page includes built-in waiting and rich network/dialog management.
+- In Selenium, WebDriver is used for navigation, finding elements, and browser control.
+
+Playwright Locator vs Selenium findElement/findElements
+- Selenium findElement(By.selector) returns one WebElement immediately and throws if not found.
+- Selenium findElements(By.selector) returns a list of WebElements immediately and returns an empty list if none found.
+- Playwright page.locator(selector) returns a Locator object, not an actual element handle.
+- Locator is lazy: it resolves only when an action or query is executed.
+- Closest Selenium analog: locator.elementHandles() is like findElements, while locator.first() / nth(index) are similar to selecting from a list.
+
+Key differences
+- Locator is reusable and can be used again after actions.
+- Locator supports waiting automatically before actions.
+- Selenium WebElement is usually obtained as soon as findElement/findElements is called.
+
+Example comparison
+Playwright:
+const page = await browser.newPage();
+await page.goto('https://example.com');
+const loginInput = page.locator('input[name="email"]');
+await loginInput.fill('user@example.com');
+
+Selenium:
+const driver = await new Builder().forBrowser('chrome').build();
+await driver.get('https://example.com');
+const loginInput = await driver.findElement(By.css('input[name="email"]'));
+await loginInput.sendKeys('user@example.com');
+
+Summary
+- Page = browser tab/context in Playwright.
+- Locator = query object for elements with action support.
+- Selenium WebDriver and findElement/findElements are more immediate and less lazy than Playwright's Page/Locator model.

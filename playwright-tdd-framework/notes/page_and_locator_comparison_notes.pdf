@@ -1,0 +1,90 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [3 0 R] >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 4643 >>
+stream
+BT /F1 12 Tf 50 760 Td (Notes: Playwright Page and Locator compared with Selenium) Tj ET
+BT /F1 12 Tf 50 744 Td () Tj ET
+BT /F1 12 Tf 50 728 Td (Playwright Page) Tj ET
+BT /F1 12 Tf 50 712 Td (- The Page object represents a browser page or tab.) Tj ET
+BT /F1 12 Tf 50 696 Td (- It provides navigation, evaluation, screenshot, dialog handling, and context for interactions.) Tj ET
+BT /F1 12 Tf 50 680 Td (- Use Page to load URLs, manage cookies, handle popups, and create locators.) Tj ET
+BT /F1 12 Tf 50 664 Td (- Example: const page = await browser.newPage\(\); await page.goto\('https://example.com'\);) Tj ET
+BT /F1 12 Tf 50 648 Td () Tj ET
+BT /F1 12 Tf 50 632 Td (Playwright Locator) Tj ET
+BT /F1 12 Tf 50 616 Td (- A Locator is a reusable query object that targets element\(s\) on the page.) Tj ET
+BT /F1 12 Tf 50 600 Td (- It does not immediately resolve the DOM element.) Tj ET
+BT /F1 12 Tf 50 584 Td (- It has built-in waiting, retry logic, and supports actions like click\(\), fill\(\), and hover\(\).) Tj ET
+BT /F1 12 Tf 50 568 Td (- Locator can match zero, one, or many elements.) Tj ET
+BT /F1 12 Tf 50 552 Td (- Example: const button = page.locator\('button.submit'\); await button.click\(\);) Tj ET
+BT /F1 12 Tf 50 536 Td () Tj ET
+BT /F1 12 Tf 50 520 Td (Locator methods) Tj ET
+BT /F1 12 Tf 50 504 Td (- locator.click\(\)) Tj ET
+BT /F1 12 Tf 50 488 Td (- locator.fill\('text'\)) Tj ET
+BT /F1 12 Tf 50 472 Td (- locator.count\(\)) Tj ET
+BT /F1 12 Tf 50 456 Td (- locator.nth\(index\)) Tj ET
+BT /F1 12 Tf 50 440 Td (- locator.first\(\)) Tj ET
+BT /F1 12 Tf 50 424 Td (- locator.elementHandles\(\) // returns actual element handles) Tj ET
+BT /F1 12 Tf 50 408 Td () Tj ET
+BT /F1 12 Tf 50 392 Td (Playwright Page vs Selenium WebDriver) Tj ET
+BT /F1 12 Tf 50 376 Td (- Playwright Page is closest to Selenium WebDriver/Browser state.) Tj ET
+BT /F1 12 Tf 50 360 Td (- Both represent a browser session or page context.) Tj ET
+BT /F1 12 Tf 50 344 Td (- In Playwright, Page includes built-in waiting and rich network/dialog management.) Tj ET
+BT /F1 12 Tf 50 328 Td (- In Selenium, WebDriver is used for navigation, finding elements, and browser control.) Tj ET
+BT /F1 12 Tf 50 312 Td () Tj ET
+BT /F1 12 Tf 50 296 Td (Playwright Locator vs Selenium findElement/findElements) Tj ET
+BT /F1 12 Tf 50 280 Td (- Selenium findElement\(By.selector\) returns one WebElement immediately and throws if not found.) Tj ET
+BT /F1 12 Tf 50 264 Td (- Selenium findElements\(By.selector\) returns a list of WebElements immediately and returns an empty list if none found.) Tj ET
+BT /F1 12 Tf 50 248 Td (- Playwright page.locator\(selector\) returns a Locator object, not an actual element handle.) Tj ET
+BT /F1 12 Tf 50 232 Td (- Locator is lazy: it resolves only when an action or query is executed.) Tj ET
+BT /F1 12 Tf 50 216 Td (- Closest Selenium analog: locator.elementHandles\(\) is like findElements, while locator.first\(\) / nth\(index\) are similar to selecting from a list.) Tj ET
+BT /F1 12 Tf 50 200 Td () Tj ET
+BT /F1 12 Tf 50 184 Td (Key differences) Tj ET
+BT /F1 12 Tf 50 168 Td (- Locator is reusable and can be used again after actions.) Tj ET
+BT /F1 12 Tf 50 152 Td (- Locator supports waiting automatically before actions.) Tj ET
+BT /F1 12 Tf 50 136 Td (- Selenium WebElement is usually obtained as soon as findElement/findElements is called.) Tj ET
+BT /F1 12 Tf 50 120 Td () Tj ET
+BT /F1 12 Tf 50 104 Td (Example comparison) Tj ET
+BT /F1 12 Tf 50 88 Td (Playwright:) Tj ET
+BT /F1 12 Tf 50 72 Td (const page = await browser.newPage\(\);) Tj ET
+BT /F1 12 Tf 50 56 Td (await page.goto\('https://example.com'\);) Tj ET
+BT /F1 12 Tf 50 40 Td (const loginInput = page.locator\('input[name="email"]'\);) Tj ET
+BT /F1 12 Tf 50 24 Td (await loginInput.fill\('user@example.com'\);) Tj ET
+BT /F1 12 Tf 50 8 Td () Tj ET
+BT /F1 12 Tf 50 -8 Td (Selenium:) Tj ET
+BT /F1 12 Tf 50 -24 Td (const driver = await new Builder\(\).forBrowser\('chrome'\).build\(\);) Tj ET
+BT /F1 12 Tf 50 -40 Td (await driver.get\('https://example.com'\);) Tj ET
+BT /F1 12 Tf 50 -56 Td (const loginInput = await driver.findElement\(By.css\('input[name="email"]'\)\);) Tj ET
+BT /F1 12 Tf 50 -72 Td (await loginInput.sendKeys\('user@example.com'\);) Tj ET
+BT /F1 12 Tf 50 -88 Td () Tj ET
+BT /F1 12 Tf 50 -104 Td (Summary) Tj ET
+BT /F1 12 Tf 50 -120 Td (- Page = browser tab/context in Playwright.) Tj ET
+BT /F1 12 Tf 50 -136 Td (- Locator = query object for elements with action support.) Tj ET
+BT /F1 12 Tf 50 -152 Td (- Selenium WebDriver and findElement/findElements are more immediate and less lazy than Playwright's Page/Locator model.) Tj ET
+BT /F1 12 Tf 50 -168 Td () Tj ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000004880 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+5006
+%%EOF

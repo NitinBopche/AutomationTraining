@@ -1,0 +1,67 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [3 0 R] >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 2556 >>
+stream
+BT /F1 12 Tf 50 760 Td (Notes: Playwright locator vs Selenium findElement/findElements) Tj ET
+BT /F1 12 Tf 50 744 Td () Tj ET
+BT /F1 12 Tf 50 728 Td (What locator is) Tj ET
+BT /F1 12 Tf 50 712 Td (- page.locator\(selector\) creates a Playwright Locator object.) Tj ET
+BT /F1 12 Tf 50 696 Td (- It does not immediately fetch the DOM element\(s\).) Tj ET
+BT /F1 12 Tf 50 680 Td (- It represents a query that can match zero elements, one element, or many elements.) Tj ET
+BT /F1 12 Tf 50 664 Td () Tj ET
+BT /F1 12 Tf 50 648 Td (locator behavior) Tj ET
+BT /F1 12 Tf 50 632 Td (- Lazy evaluation: resolves only when you perform an action.) Tj ET
+BT /F1 12 Tf 50 616 Td (- Built-in waiting and retry logic.) Tj ET
+BT /F1 12 Tf 50 600 Td (- Reusable: you can call methods like locator.click\(\), locator.fill\(\), locator.count\(\), locator.nth\(index\).) Tj ET
+BT /F1 12 Tf 50 584 Td () Tj ET
+BT /F1 12 Tf 50 568 Td (Selenium comparison) Tj ET
+BT /F1 12 Tf 50 552 Td (- findElement: immediately finds and returns one WebElement; throws if no element is found.) Tj ET
+BT /F1 12 Tf 50 536 Td (- findElements: immediately returns a list of matching WebElements; returns an empty list if none found.) Tj ET
+BT /F1 12 Tf 50 520 Td () Tj ET
+BT /F1 12 Tf 50 504 Td (Closest analogy) Tj ET
+BT /F1 12 Tf 50 488 Td (- page.locator\(selector\) is not exactly findElement, but it is similar to a lazy version of Selenium's query.) Tj ET
+BT /F1 12 Tf 50 472 Td (- locator.elementHandles\(\) is the closest Playwright equivalent to Selenium's findElements\(\).) Tj ET
+BT /F1 12 Tf 50 456 Td () Tj ET
+BT /F1 12 Tf 50 440 Td (Practical summary) Tj ET
+BT /F1 12 Tf 50 424 Td (- locator = a flexible query object for DOM elements.) Tj ET
+BT /F1 12 Tf 50 408 Td (- findElement = immediate single element lookup.) Tj ET
+BT /F1 12 Tf 50 392 Td (- findElements = immediate list of element lookups.) Tj ET
+BT /F1 12 Tf 50 376 Td () Tj ET
+BT /F1 12 Tf 50 360 Td (Example) Tj ET
+BT /F1 12 Tf 50 344 Td (Playwright:) Tj ET
+BT /F1 12 Tf 50 328 Td (const button = page.locator\('button.submit'\);) Tj ET
+BT /F1 12 Tf 50 312 Td (await button.click\(\);) Tj ET
+BT /F1 12 Tf 50 296 Td () Tj ET
+BT /F1 12 Tf 50 280 Td (Selenium:) Tj ET
+BT /F1 12 Tf 50 264 Td (const button = await driver.findElement\(By.css\('button.submit'\)\);) Tj ET
+BT /F1 12 Tf 50 248 Td (await button.click\(\);) Tj ET
+BT /F1 12 Tf 50 232 Td () Tj ET
+BT /F1 12 Tf 50 216 Td (So yes, locator is used to find elements, but it is not the same as Selenium's direct findElement\(\) call.) Tj ET
+BT /F1 12 Tf 50 200 Td () Tj ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000002793 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2919
+%%EOF
